@@ -265,6 +265,15 @@ footer b{color:var(--fg)}
 }
 @media (hover:none){.hint,footer div:last-child,.reel-head .eyebrow{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;filter:none;transform:none}}
+
+/* studio layout */
+:root{--r:6px}
+body{font-family:"Segoe UI","Builder Sans",-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+nav{top:0;left:0;transform:none;width:100%;justify-content:center;border-radius:0;border-width:0 0 1px}
+nav a,nav button,.btn,.status,.toolbar button{border-radius:4px}
+.sys h4,.proj h3{border-top:3px solid var(--accent);margin-top:-1px}
+.sys .shot{border-bottom:1px solid var(--line)}
+h2.big{font-weight:600}
 </style>
 </head>
 <body>
@@ -418,7 +427,6 @@ footer b{color:var(--fg)}
     <div class="sys reveal"><div class="shot" data-img="img/kraken_game.jpg"><img src="img/kraken_game.jpg" alt="" loading="lazy"></div><h4>Kraken boss</h4><p>A 16-segment tentacle that bends with code and slams across a lane after a warning.</p></div>
     <div class="sys reveal"><div class="shot" data-img="img/lanes.jpg"><img src="img/lanes.jpg" alt="" loading="lazy"></div><h4>Warning lanes</h4><p>Danger zones are shown ahead of time so players can react, and the hit is checked on the server.</p></div>
     <div class="sys reveal"><div class="shot" data-yt="DZ7b_WRp9PY"><img src="https://img.youtube.com/vi/DZ7b_WRp9PY/hqdefault.jpg" alt="" loading="lazy"><span class="playbtn"></span></div><h4>Tower placement</h4><p>Ghost preview with a range circle that turns red on the path or near other towers. The same rules run on the server.</p></div>
-    <div class="sys reveal"><div class="shot" data-img="img/settings.jpg"><img src="img/settings.jpg" alt="" loading="lazy"></div><h4>Settings &amp; codes UI</h4><p>Audio sliders, promo codes and a clean-screen mode for recording. Works on PC and mobile.</p></div>
     <div class="sys reveal"><div class="shot" data-img="img/admin.jpg"><img src="img/admin.jpg" alt="" loading="lazy"></div><h4>Admin panel</h4><p>Start rounds, trigger any event, manage players and live codes. Every action is checked on the server.</p></div>
   </div>
 </section>
