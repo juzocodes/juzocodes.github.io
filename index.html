@@ -450,27 +450,57 @@ h2.big{font-weight:600}
       <div class="result"><span class="swatch" id="swatch" style="background:var(--line)"></span><div><b id="picked">Nothing rolled yet</b><small id="pickedWhy">Press roll to pick the next event</small></div></div>
       <div class="chart" id="chart"></div>
       <div class="foot"><span>Rolls <b id="rolls">0</b></span><span>Skipped as recent <b id="skipped">0</b></span><span>Clashes blocked <b id="clashes">0</b></span></div>
-<pre><div class="bar"><i></i><i></i><i></i>&nbsp; RoundEvents.lua</div><code><span class="k">function</span> <span class="f">Events.Pick</span>(skip, active, boost)
-	skip = skip <span class="k">or</span> {}; active = active <span class="k">or</span> {}
-	<span class="k">local</span> pool, total = {}, <span class="n">0</span>
-	<span class="k">for</span> _, e <span class="k">in</span> <span class="f">ipairs</span>(Events.List) <span class="k">do</span>
-		<span class="k">local</span> ok = <span class="k">not</span> skip[e.Id] <span class="k">and not</span> active[e.Id]
-		<span class="k">for</span> a <span class="k">in</span> <span class="f">pairs</span>(active) <span class="k">do</span>
-			<span class="k">if</span> Events.Clash[a] <span class="k">and</span> Events.Clash[a][e.Id] <span class="k">then</span> ok = <span class="k">false</span> <span class="k">end</span>
-		<span class="k">end</span>
-		<span class="k">if</span> ok <span class="k">then</span>
-			<span class="c">-- the event that won the vote gets double weight</span>
-			<span class="k">local</span> w = (e.Weight <span class="k">or</span> <span class="n">1</span>) * (e.Id == boost <span class="k">and</span> <span class="n">2</span> <span class="k">or</span> <span class="n">1</span>)
-			<span class="f">table.insert</span>(pool, { e, w }); total += w
+<pre><div class="bar"><i></i><i></i><i></i>&nbsp; RoundEvents.lua</div><code><span class="k">local</span> RoundEvents = {}
+
+<span class="k">local</span> rng = <span class="f">Random.new</span>()
+
+<span class="k">local</span> <span class="k">function</span> <span class="f">clashesWithActive</span>(eventId, activeEvents)
+	<span class="k">for</span> activeId <span class="k">in</span> activeEvents <span class="k">do</span>
+		<span class="k">local</span> clashList = RoundEvents.Clash[activeId]
+		<span class="k">if</span> clashList <span class="k">and</span> clashList[eventId] <span class="k">then</span>
+			<span class="k">return</span> <span class="k">true</span>
 		<span class="k">end</span>
 	<span class="k">end</span>
-	<span class="k">if</span> #pool == <span class="n">0</span> <span class="k">then return nil end</span>
-	<span class="k">local</span> x = <span class="f">math.random</span>() * total
-	<span class="k">for</span> _, it <span class="k">in</span> <span class="f">ipairs</span>(pool) <span class="k">do</span>
-		x -= it[<span class="n">2</span>]; <span class="k">if</span> x &lt;= <span class="n">0</span> <span class="k">then return</span> it[<span class="n">1</span>] <span class="k">end</span>
+	<span class="k">return</span> <span class="k">false</span>
+<span class="k">end</span>
+
+<span class="k">function</span> <span class="f">RoundEvents.Pick</span>(recentEvents, activeEvents, votedEvent)
+	<span class="k">local</span> pool = {}
+	<span class="k">local</span> totalWeight = <span class="n">0</span>
+
+	<span class="k">for</span> _, event <span class="k">in</span> RoundEvents.List <span class="k">do</span>
+		<span class="k">if</span> recentEvents[event.Id] <span class="k">or</span> activeEvents[event.Id] <span class="k">then</span>
+			<span class="k">continue</span>
+		<span class="k">end</span>
+		<span class="k">if</span> <span class="f">clashesWithActive</span>(event.Id, activeEvents) <span class="k">then</span>
+			<span class="k">continue</span>
+		<span class="k">end</span>
+
+		<span class="k">local</span> weight = event.Weight
+		<span class="k">if</span> event.Id == votedEvent <span class="k">then</span>
+			weight *= <span class="n">2</span>
+		<span class="k">end</span>
+
+		<span class="f">table.insert</span>(pool, {Event = event, Weight = weight})
+		totalWeight += weight
 	<span class="k">end</span>
-	<span class="k">return</span> pool[#pool][<span class="n">1</span>]
-<span class="k">end</span></code></pre>
+
+	<span class="k">if</span> #pool == <span class="n">0</span> <span class="k">then</span>
+		<span class="k">return</span> <span class="k">nil</span>
+	<span class="k">end</span>
+
+	<span class="k">local</span> roll = <span class="f">rng:NextNumber</span>(<span class="n">0</span>, totalWeight)
+	<span class="k">local</span> counter = <span class="n">0</span>
+
+	<span class="k">for</span> _, entry <span class="k">in</span> pool <span class="k">do</span>
+		counter += entry.Weight
+		<span class="k">if</span> roll <= counter <span class="k">then</span>
+			<span class="k">return</span> entry.Event
+		<span class="k">end</span>
+	<span class="k">end</span>
+<span class="k">end</span>
+
+<span class="k">return</span> RoundEvents</code></pre>
     </div>
   </div>
 </section>
@@ -630,7 +660,7 @@ const io = new IntersectionObserver(es => es.forEach(e => {
 }), { threshold: .1 });
 $$('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); });
 
-// event picker, same rules as Events.Pick
+// event picker, same rules as RoundEvents.Pick
 const EVENTS = [
   { id: 'Tsunami', w: 3, c: '#3b82ff' },
   { id: 'Kraken', w: 2, c: '#a78bfa' },
