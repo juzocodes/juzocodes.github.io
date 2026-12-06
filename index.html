@@ -6,10 +6,10 @@
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#000000">
 <title>Juzo, Roblox scripter</title>
-<meta name="description" content="Juzo, Roblox Luau scripter and Blender modeler. Round systems, events, data, UI and models for your game.">
+<meta name="description" content="Juzo, Roblox Luau scripter. Round systems, events, data saving, trading, procedural maps and large NPC counts for your game.">
 <meta property="og:title" content="Juzo, Roblox scripter">
-<meta property="og:description" content="Round systems, events, data, UI and models for Roblox games.">
-<meta property="og:image" content="https://juzocodes.github.io/img/sos_thumbnail_1.jpg">
+<meta property="og:description" content="Server-checked Luau systems for Roblox games.">
+<meta property="og:image" content="https://juzocodes.github.io/img/sos_cover.jpg">
 <style>
 :root{
   color-scheme:dark;
@@ -136,6 +136,11 @@ nav .icon{padding:8px 10px}
 .proj .acts{display:flex;gap:16px;margin-top:18px;font-size:14.5px;font-weight:600;color:var(--accent)}
 .proj .acts a:hover,.proj .acts button:hover{text-decoration:underline}
 
+.demos{grid-template-columns:repeat(3,1fr)}
+.points{list-style:none;margin-top:12px;flex:1;display:flex;flex-direction:column;gap:7px}
+.points li{color:var(--dim);font-size:14.5px;padding-left:18px;position:relative}
+.points li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:2px;background:var(--accent)}
+
 /* systems */
 .sys-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:50px}
 .sys{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .5s var(--ease)}
@@ -186,17 +191,6 @@ pre .bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
 pre code{display:block;padding:16px 20px;white-space:pre;color:light-dark(#333,#d6d6dc)}
 .k{color:light-dark(#9333ea,#c4a5ff)}.s{color:light-dark(#15803d,#8fdca8)}.n{color:light-dark(#c2410c,#ffb07a)}.c{color:var(--faint);font-style:italic}.f{color:light-dark(#2563eb,#7fb8ff)}
 
-/* gallery */
-.gallery{columns:3 280px;column-gap:14px;margin-top:50px}
-.gallery figure{break-inside:avoid;margin-bottom:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:zoom-in;transition:transform .5s var(--ease)}
-.gallery figure:hover{transform:translateY(-3px)}
-.gallery img{width:100%}
-.gallery figcaption{display:flex;justify-content:space-between;gap:10px;padding:12px 16px;font-size:14px}
-.gallery figcaption small{color:var(--dim)}
-.filters{display:flex;gap:6px;margin-top:28px;flex-wrap:wrap}
-.filters button{padding:8px 14px;border-radius:999px;font-size:13.5px;color:var(--dim);border:1px solid var(--line);transition:.2s}
-.filters button.on{background:var(--fg);color:var(--bg);border-color:transparent}
-.gallery figure.hide{display:none}
 
 /* about + terms */
 .about{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:start}
@@ -252,7 +246,7 @@ footer b{color:var(--fg)}
 .reveal.in{opacity:1;filter:none;transform:none}
 
 @media (max-width:900px){
-  .bento,.projects,.lab,.about,.contact{grid-template-columns:1fr}
+  .bento,.projects,.lab,.about,.contact,.demos{grid-template-columns:1fr}
   .sys-grid{grid-template-columns:1fr 1fr}
   .stack{grid-template-columns:1fr 1fr}
   .terms{grid-template-columns:1fr 1fr}
@@ -274,8 +268,8 @@ footer b{color:var(--fg)}
 <nav id="nav">
   <a href="#top" data-s="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
   <a href="#work" data-s="work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg><span>Work</span></a>
+  <a href="#demos" data-s="demos" class="hide-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg><span>Demos</span></a>
   <a href="#systems" data-s="systems" class="hide-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Systems</span></a>
-  <a href="#gallery" data-s="gallery" class="hide-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg><span>Models</span></a>
   <a href="#about" data-s="about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>About</span></a>
   <a href="#contact" data-s="contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Contact</span></a>
   <span class="sep"></span>
@@ -285,8 +279,8 @@ footer b{color:var(--fg)}
 
 <header class="hero pad" id="top">
   <div class="status reveal"><i></i>Open for commissions <small id="clock">--:--</small></div>
-  <h1 class="reveal">Juzo. <span class="rest">I script Roblox games: <span class="chip" data-yt="g-X5Gw2VOgg"><img src="img/sos_thumbnail_1.jpg" alt=""></span> rounds, events &amp; data, and model the <span class="chip" data-img="img/dragon_views.jpg"><img src="img/dragon_views.jpg" alt=""></span> assets too.</span></h1>
-  <p class="bio reveal">Round systems, events, data saving, shops and UI in clean Luau. I also build the models in Blender, so a feature comes with its own visuals.</p>
+  <h1 class="reveal">Juzo. <span class="rest">I script Roblox games: <span class="chip" data-yt="g-X5Gw2VOgg"><img src="img/sos_cover.jpg" alt=""></span> rounds, events &amp; data, and systems that hold up under <span class="chip" data-yt="eQ6No_pwFFk"><img src="https://img.youtube.com/vi/eQ6No_pwFFk/hqdefault.jpg" alt=""></span> load.</span></h1>
+  <p class="bio reveal">Round systems, events, data saving, trading, procedural maps and big NPC counts. Clean Luau where the server checks everything the client sends.</p>
   <div class="cta reveal">
     <a class="btn blue" href="#work">See the work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
     <button class="btn gray" data-copy="juzocodes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Discord: juzocodes</button>
@@ -297,7 +291,7 @@ footer b{color:var(--fg)}
     <div class="tile reveal">
       <div class="eyebrow">Splash or Survive <span>live on Roblox</span></div>
       <b class="grad">Solo</b>
-      <p>My own round survival game. Logic, events, data, shop, UI and models.</p>
+      <p>My own round survival game. Round logic, events, data, shop and UI.</p>
     </div>
     <div class="tile reveal">
       <div class="eyebrow">Experience <span class="bars" id="bars"></span></div>
@@ -307,7 +301,7 @@ footer b{color:var(--fg)}
     <div class="tile reveal">
       <div class="eyebrow">Games built solo</div>
       <b data-count="2">0</b>
-      <p>from round logic to the last model</p>
+      <p>from the first script to release</p>
     </div>
   </div>
 
@@ -316,8 +310,8 @@ footer b{color:var(--fg)}
     <div>Luau<span>Server and client modules</span></div>
     <div>DataStore<span>Saving with retries</span></div>
     <div>Remotes<span>Every call checked on the server</span></div>
-    <div>Blender<span>Low-poly models, rigs</span></div>
-    <div>Figma<span>Menus before Studio</span></div>
+    <div>Parallel Luau<span>Actors for heavy simulation</span></div>
+    <div>Buffers<span>Compact networking</span></div>
     <div>Config tables<span>Tuning without digging</span></div>
   </div>
 </header>
@@ -336,12 +330,12 @@ footer b{color:var(--fg)}
 
   <div class="projects">
     <article class="proj reveal">
-      <div class="shot" data-yt="g-X5Gw2VOgg"><img src="img/sos_thumbnail_1.jpg" alt="Splash or Survive"><span class="playbtn" style="opacity:1;transform:none"></span></div>
+      <div class="shot" data-yt="g-X5Gw2VOgg"><img src="img/sos_cover.jpg" alt="Splash or Survive"><span class="playbtn" style="opacity:1;transform:none"></span></div>
       <div class="body">
         <span class="tag">My own game</span>
         <h3>Splash or Survive</h3>
         <div class="role">Round survival · live on Roblox</div>
-        <p>Players stand on islands over a pit while the water rises, outer rings sink and big events hit the arena until one player is left. I wrote the round logic, events, data, shop and UI, and modeled the event assets.</p>
+        <p>Players stand on islands over a pit while the water rises, outer rings sink and big events hit the arena until one player is left. I wrote the round logic, events, data saving, shop and UI.</p>
         <div class="acts"><a href="https://www.roblox.com/games/91863794749844" target="_blank" rel="noopener">Play on Roblox ↗</a><button data-yt="g-X5Gw2VOgg">Watch clip ▸</button></div>
       </div>
     </article>
@@ -353,6 +347,57 @@ footer b{color:var(--fg)}
         <div class="role">20 waves · bosses on 10 and 20</div>
         <p>Zombies walk a path to the core, you place towers from a hotbar. Server-checked placement, four targeting modes, splash, slow and poison, upgrades to level 4. Enemies run on one <code>BulkMoveTo</code> per frame, visuals live on the client.</p>
         <div class="acts"><button data-yt="DZ7b_WRp9PY">Watch clip ▸</button></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="demos" class="pad">
+  <h2 class="big reveal">Scripting demos. <span>Hard systems, built and tested one by one.</span></h2>
+  <div class="projects demos">
+    <article class="proj reveal">
+      <div class="shot" data-yt="xyq3MW2z8XI"><img src="https://img.youtube.com/vi/xyq3MW2z8XI/hqdefault.jpg" alt="Secure trading" loading="lazy"><span class="playbtn" style="opacity:1;transform:none"></span></div>
+      <div class="body">
+        <span class="tag">Data &amp; security</span>
+        <h3>Secure trading</h3>
+        <ul class="points">
+          <li>Every item has its own id, so a dupe can be traced</li>
+          <li>Any change resets both accepts and stops the countdown</li>
+          <li>You can only accept the offer version you saw</li>
+          <li>One atomic swap, then both profiles save right away</li>
+          <li>Runs on a session-locked DataStore layer with schema migrations</li>
+        </ul>
+        <div class="acts"><button data-yt="xyq3MW2z8XI">Watch demo ▸</button></div>
+      </div>
+    </article>
+    <article class="proj reveal">
+      <div class="shot" data-yt="BCSKWGYaDxs"><img src="https://img.youtube.com/vi/BCSKWGYaDxs/hqdefault.jpg" alt="Dungeon generator" loading="lazy"><span class="playbtn" style="opacity:1;transform:none"></span></div>
+      <div class="body">
+        <span class="tag">Procedural</span>
+        <h3>Dungeon generator</h3>
+        <ul class="points">
+          <li>Same seed builds the same map on server and client, checked by hash</li>
+          <li>Spanning tree keeps every room reachable, extra links add loops</li>
+          <li>Keys and locked doors placed by BFS, always solvable</li>
+          <li>About 500 wall edges merged into ~130 parts</li>
+          <li>Minimap with fog of war</li>
+        </ul>
+        <div class="acts"><button data-yt="BCSKWGYaDxs">Watch demo ▸</button></div>
+      </div>
+    </article>
+    <article class="proj reveal">
+      <div class="shot" data-yt="eQ6No_pwFFk"><img src="https://img.youtube.com/vi/eQ6No_pwFFk/hqdefault.jpg" alt="Horde" loading="lazy"><span class="playbtn" style="opacity:1;transform:none"></span></div>
+      <div class="body">
+        <span class="tag">Performance</span>
+        <h3>Horde, 1000 enemies</h3>
+        <ul class="points">
+          <li>Simulated on 4 Actors with Parallel Luau, about 0.7 ms per tick</li>
+          <li>One flowfield for the whole horde, rebuilt in ~1 ms</li>
+          <li>Server sends buffers, 4 bytes per enemy, ~39 KB/s at 1000</li>
+          <li>Client draws everything with one BulkMoveTo per frame</li>
+          <li>Walls that would block the only path are refused</li>
+        </ul>
+        <div class="acts"><button data-yt="eQ6No_pwFFk">Watch demo ▸</button></div>
       </div>
     </article>
   </div>
@@ -418,43 +463,17 @@ footer b{color:var(--fg)}
   </div>
 </section>
 
-<section id="gallery" class="pad">
-  <h2 class="big reveal">Made in Blender &amp; Figma. <span>Models and menus at Roblox scale.</span></h2>
-  <div class="filters reveal" id="filters">
-    <button class="on" data-f="all">All</button>
-    <button data-f="boss">Bosses</button>
-    <button data-f="weapon">Weapons</button>
-    <button data-f="env">Environment</button>
-    <button data-f="ui">UI</button>
-  </div>
-  <div class="gallery">
-    <figure data-k="boss" data-img="img/dragon_views.jpg"><img src="img/dragon_views.jpg" alt="Obsidian hydra" loading="lazy"><figcaption>Obsidian Hydra <small>3-headed boss, ~6k tris</small></figcaption></figure>
-    <figure data-k="ui" data-img="img/ui_neon.jpg"><img src="img/ui_neon.jpg" alt="Neon arcade menu" loading="lazy"><figcaption>Neon Arcade menu <small>main menu concept</small></figcaption></figure>
-    <figure data-k="weapon" data-img="img/m4_side.jpg"><img src="img/m4_side.jpg" alt="M4 carbine" loading="lazy"><figcaption>M4 carbine <small>weapon, ~7k tris</small></figcaption></figure>
-    <figure data-k="boss" data-img="img/firedragon_views.jpg"><img src="img/firedragon_views.jpg" alt="Fire dragon" loading="lazy"><figcaption>Fire Dragon <small>winged boss, ~4k tris</small></figcaption></figure>
-    <figure data-k="env" data-img="img/biomekit_prev.jpg"><img src="img/biomekit_prev.jpg" alt="Biome prop kit" loading="lazy"><figcaption>Biome prop kit <small>decor</small></figcaption></figure>
-    <figure data-k="boss" data-img="img/knight_views.jpg"><img src="img/knight_views.jpg" alt="Silver Knight Guardian" loading="lazy"><figcaption>Silver Knight Guardian <small>boss, ~5k tris</small></figcaption></figure>
-    <figure data-k="ui" data-img="img/ui_retro.jpg"><img src="img/ui_retro.jpg" alt="Retro menu" loading="lazy"><figcaption>Retro menu <small>main menu concept</small></figcaption></figure>
-    <figure data-k="boss" data-img="img/dragon_angles.jpg"><img src="img/dragon_angles.jpg" alt="Hydra details" loading="lazy"><figcaption>Hydra details <small>magma veins, gold armor</small></figcaption></figure>
-    <figure data-k="weapon" data-img="img/m4_angles.jpg"><img src="img/m4_angles.jpg" alt="M4 details" loading="lazy"><figcaption>M4 details <small>red dot, quad rail</small></figcaption></figure>
-    <figure data-k="env" data-img="img/isl_prev_0.jpg"><img src="img/isl_prev_0.jpg" alt="Island styles" loading="lazy"><figcaption>Island styles <small>shop skins</small></figcaption></figure>
-    <figure data-k="boss" data-img="img/knight_attacks.jpg"><img src="img/knight_attacks.jpg" alt="Knight attacks" loading="lazy"><figcaption>Knight attacks <small>10 animations</small></figcaption></figure>
-    <figure data-k="boss" data-img="img/firedragon_angles.jpg"><img src="img/firedragon_angles.jpg" alt="Fire dragon details" loading="lazy"><figcaption>Fire Dragon details <small>glowing magma, flame wings</small></figcaption></figure>
-    <figure data-k="weapon" data-img="img/rifle.jpg"><img src="img/rifle.jpg" alt="Tactical rifle" loading="lazy"><figcaption>Tactical rifle <small>weapon, ~3k tris</small></figcaption></figure>
-  </div>
-</section>
-
 <section id="about" class="pad">
   <div class="about">
     <div class="reveal">
       <h2 class="big">About me. <span>Gameplay first.</span></h2>
-      <p>Hey, I'm <b>Juzo</b>. I'm 18, I've been writing Luau for over <b>4 years</b>, and I build whole games on my own, from the round logic to the last model.</p>
+      <p>Hey, I'm <b>Juzo</b>. I'm 18, I've been writing Luau for over <b>4 years</b>, and I build whole games on my own, from round logic to saving and UI.</p>
       <p>Data goes through <code>DataStore</code> with retries, every remote is checked on the server, and modules are split into server and client with config tables on top, so values can be tuned without digging through logic.</p>
       <p>Most of what I get hired for is gameplay: round systems, events, shops and economies, saving, UI that works on phones too, and admin tools. I can join an existing project or start one from zero.</p>
     </div>
     <div class="facts reveal">
       <div><small>Languages</small><b>Luau</b></div>
-      <div><small>Tools</small><b>Studio, Blender, Figma</b></div>
+      <div><small>Tools</small><b>Roblox Studio</b></div>
       <div><small>Focus</small><b>Gameplay systems</b></div>
       <div><small>Status</small><b style="color:var(--ok)">Taking commissions</b></div>
       <div><small>Payment</small><b>Robux</b></div>
@@ -531,7 +550,10 @@ modal.addEventListener('click', e => { if (e.target === modal || e.target.classL
 
 // reel
 const clips = [
-  ['g-X5Gw2VOgg', 'Splash or Survive', 'Trailer clip', 'img/sos_thumbnail_1.jpg'],
+  ['g-X5Gw2VOgg', 'Splash or Survive', 'Trailer clip', 'img/sos_cover.jpg'],
+  ['xyq3MW2z8XI', 'Secure trading', 'Scripting demo'],
+  ['BCSKWGYaDxs', 'Dungeon generator', 'Scripting demo'],
+  ['eQ6No_pwFFk', 'Horde, 1000 enemies', 'Scripting demo'],
   ['bi3tedo24zA', 'Round gameplay', 'Splash or Survive'],
   ['JbZLuQWwtM4', 'Events in action', 'Splash or Survive'],
   ['DZ7b_WRp9PY', 'Tower Defense', 'Separate project'],
@@ -587,13 +609,6 @@ const io = new IntersectionObserver(es => es.forEach(e => {
   io.unobserve(e.target);
 }), { threshold: .1 });
 $$('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); });
-
-// gallery filter
-$('#filters').addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
-  $$('#filters button').forEach(x => x.classList.toggle('on', x === b));
-  $$('.gallery figure').forEach(f => f.classList.toggle('hide', b.dataset.f !== 'all' && f.dataset.k !== b.dataset.f));
-});
 
 // event picker, same rules as Events.Pick
 const EVENTS = [
@@ -667,7 +682,10 @@ const actions = [
   ['Gameplay reel', 'section', () => location.hash = '#work'],
   ['Systems', 'section', () => location.hash = '#systems'],
   ['Event picker demo', 'section', () => location.hash = '#lab'],
-  ['Models & UI', 'section', () => location.hash = '#gallery'],
+  ['Scripting demos', 'section', () => location.hash = '#demos'],
+  ['Watch: secure trading', 'video', () => openVideo('xyq3MW2z8XI')],
+  ['Watch: dungeon generator', 'video', () => openVideo('BCSKWGYaDxs')],
+  ['Watch: horde', 'video', () => openVideo('eQ6No_pwFFk')],
   ['About me', 'section', () => location.hash = '#about'],
   ['Contact', 'section', () => location.hash = '#contact'],
   ['Copy Discord', 'action', () => copy('juzocodes')],
