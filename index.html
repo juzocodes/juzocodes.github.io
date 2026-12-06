@@ -141,6 +141,9 @@ nav .icon{padding:8px 10px}
 .points li{color:var(--dim);font-size:14.5px;padding-left:18px;position:relative}
 .points li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:2px;background:var(--accent)}
 
+.ui-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:50px}
+.site-note{display:block;font-size:11px;color:var(--faint);margin-top:4px}
+
 /* systems */
 .sys-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:50px}
 .sys{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .5s var(--ease)}
@@ -248,6 +251,7 @@ footer b{color:var(--fg)}
 @media (max-width:900px){
   .bento,.projects,.lab,.about,.contact,.demos{grid-template-columns:1fr}
   .sys-grid{grid-template-columns:1fr 1fr}
+  .ui-grid{grid-template-columns:1fr}
   .stack{grid-template-columns:1fr 1fr}
   .terms{grid-template-columns:1fr 1fr}
   nav .hide-m{display:none}
@@ -406,10 +410,10 @@ footer b{color:var(--fg)}
 <section id="systems" class="pad">
   <h2 class="big reveal">Systems. <span>Pieces that can be built into your game.</span></h2>
   <div class="sys-grid">
-    <div class="sys vid reveal"><div class="shot" data-yt="SHUmWklAooc"><img src="https://img.youtube.com/vi/SHUmWklAooc/hqdefault.jpg" alt=""><span class="playbtn"></span></div></div>
-    <div class="sys vid reveal"><div class="shot" data-yt="aO8gXWKyZFo"><img src="https://img.youtube.com/vi/aO8gXWKyZFo/hqdefault.jpg" alt=""><span class="playbtn"></span></div></div>
-    <div class="sys vid reveal"><div class="shot" data-yt="rcuKT09FgzA"><img src="https://img.youtube.com/vi/rcuKT09FgzA/hqdefault.jpg" alt=""><span class="playbtn"></span></div></div>
-    <div class="sys vid reveal"><div class="shot" data-yt="FlXsn2sr-OE"><img src="https://img.youtube.com/vi/FlXsn2sr-OE/hqdefault.jpg" alt=""><span class="playbtn"></span></div></div>
+    <div class="sys vid reveal"><div class="shot" data-yt="SHUmWklAooc"><img src="https://img.youtube.com/vi/SHUmWklAooc/hqdefault.jpg" alt="Pets"><span class="playbtn"></span></div><h4>Pets</h4></div>
+    <div class="sys vid reveal"><div class="shot" data-yt="aO8gXWKyZFo"><img src="https://img.youtube.com/vi/aO8gXWKyZFo/hqdefault.jpg" alt="Box"><span class="playbtn"></span></div><h4>Box</h4></div>
+    <div class="sys vid reveal"><div class="shot" data-yt="rcuKT09FgzA"><img src="https://img.youtube.com/vi/rcuKT09FgzA/hqdefault.jpg" alt="Inventory"><span class="playbtn"></span></div><h4>Inventory</h4></div>
+    <div class="sys vid reveal"><div class="shot" data-yt="FlXsn2sr-OE"><img src="https://img.youtube.com/vi/FlXsn2sr-OE/hqdefault.jpg" alt="Fireball"><span class="playbtn"></span></div><h4>Fireball</h4></div>
     <div class="sys reveal"><div class="shot" data-img="img/tsunami.jpg"><img src="img/tsunami.jpg" alt="" loading="lazy"></div><h4>Event system</h4><p>Big events as separate modules with their own cleanup. Picked by weight, skips recent ones and anything that clashes with what's running.</p></div>
     <div class="sys reveal"><div class="shot" data-img="img/kraken_game.jpg"><img src="img/kraken_game.jpg" alt="" loading="lazy"></div><h4>Kraken boss</h4><p>A 16-segment tentacle that bends with code and slams across a lane after a warning.</p></div>
     <div class="sys reveal"><div class="shot" data-img="img/lanes.jpg"><img src="img/lanes.jpg" alt="" loading="lazy"></div><h4>Warning lanes</h4><p>Danger zones are shown ahead of time so players can react, and the hit is checked on the server.</p></div>
@@ -463,6 +467,14 @@ footer b{color:var(--fg)}
   </div>
 </section>
 
+<section id="ui" class="pad">
+  <h2 class="big reveal">Menu concepts. <span>Planned before building in Studio.</span></h2>
+  <div class="ui-grid">
+    <div class="sys reveal"><div class="shot" data-img="img/ui_neon.jpg"><img src="img/ui_neon.jpg" alt="Neon arcade menu" loading="lazy"></div><h4>Neon Arcade menu</h4><p>Main menu concept</p></div>
+    <div class="sys reveal"><div class="shot" data-img="img/ui_retro.jpg"><img src="img/ui_retro.jpg" alt="Retro menu" loading="lazy"></div><h4>Retro menu</h4><p>Main menu concept</p></div>
+  </div>
+</section>
+
 <section id="about" class="pad">
   <div class="about">
     <div class="reveal">
@@ -501,7 +513,7 @@ footer b{color:var(--fg)}
     </div>
   </div>
   <footer>
-    <div><b>Juzo</b> · Roblox scripter © 2026</div>
+    <div><b>Juzo</b> · Roblox scripter © 2026<small class="site-note">This website wasn't made by me, only the work on it is mine.</small></div>
     <div><kbd>Ctrl</kbd> <kbd>K</kbd> search · <kbd>A</kbd> <kbd>D</kbd> reel · <kbd>Esc</kbd> close</div>
   </footer>
 </section>
@@ -557,10 +569,10 @@ const clips = [
   ['bi3tedo24zA', 'Round gameplay', 'Splash or Survive'],
   ['JbZLuQWwtM4', 'Events in action', 'Splash or Survive'],
   ['DZ7b_WRp9PY', 'Tower Defense', 'Separate project'],
-  ['SHUmWklAooc', '', ''],
-  ['aO8gXWKyZFo', '', ''],
-  ['rcuKT09FgzA', '', ''],
-  ['FlXsn2sr-OE', '', ''],
+  ['SHUmWklAooc', 'Pets', 'System demo'],
+  ['aO8gXWKyZFo', 'Box', 'System demo'],
+  ['rcuKT09FgzA', 'Inventory', 'System demo'],
+  ['FlXsn2sr-OE', 'Fireball', 'System demo'],
   ['E1QTf9BzuT4', 'Arena shrink', 'Splash or Survive'],
   ['f16q2IVlCOg', 'Big events', 'Splash or Survive'],
   ['T_IaBU8Daf4', 'Late round chaos', 'Splash or Survive'],
@@ -686,6 +698,7 @@ const actions = [
   ['Watch: secure trading', 'video', () => openVideo('xyq3MW2z8XI')],
   ['Watch: dungeon generator', 'video', () => openVideo('BCSKWGYaDxs')],
   ['Watch: horde', 'video', () => openVideo('eQ6No_pwFFk')],
+  ['Menu concepts', 'section', () => location.hash = '#ui'],
   ['About me', 'section', () => location.hash = '#about'],
   ['Contact', 'section', () => location.hash = '#contact'],
   ['Copy Discord', 'action', () => copy('juzocodes')],
